@@ -1,9 +1,8 @@
-﻿namespace StoreDAL.Entities;
-using StoreDAL.Entities;
-using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
+﻿using System.ComponentModel.DataAnnotations.Schema;
 
-// ToDo: add atribute here
+namespace StoreDAL.Entities;
+
+[Table("categories")]
 public class Category : BaseEntity
 {
     public Category()
@@ -17,7 +16,7 @@ public class Category : BaseEntity
         this.Name = name;
     }
 
-    // ToDo: add atribute here
+    [Column("category_name")]
     public string Name { get; set; }
 
     public virtual IList<ProductTitle> Titles { get; set; }

@@ -19,6 +19,7 @@ public abstract class BaseEntity
         this.Id = 0;
     }
 
+    [Key]
     [Column("id")]
     public int Id { get; set; }
 }
