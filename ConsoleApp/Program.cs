@@ -1,21 +1,24 @@
-﻿using System;
-using System.Linq;
-using ConsoleMenu;
-using Microsoft.Data.Sqlite;
-using Microsoft.EntityFrameworkCore;
+﻿using ConsoleApp.Controllers;
+using ConsoleApp.MenuCore;
 using StoreDAL.Data;
 using StoreDAL.Data.InitDataFactory;
-using StoreDAL.Entities;
-using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
-namespace ConsoleApp1
+namespace ConsoleApp;
+
+public static class Program
 {
-    public static class Program
+    public static void Main()
     {
-        // TODO: todo
-        public static void Main(string[] args)
-        {
-            UserMenuController.Start();
-        }
+        AbstractDataFactory dataFactory = new TestDataFactory();
+        StoreDbFactory factory = new (dataFactory);
+        StoreDbContext dbContext = factory.CreateContext();
+
+        var session = new UserSession();
+
+        var mainMenuController = new MainMenuController();
+
+        var mainMenu = new MainMenuScreen(session, mainMenuController);
+
+        new MenuNavigator(mainMenu).Run();
     }
 }
