@@ -1,48 +1,67 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Microsoft.EntityFrameworkCore;
+using StoreDAL.Data;
 using StoreDAL.Entities;
 using StoreDAL.Interfaces;
 
 namespace StoreDAL.Repository
 {
-    public class UserRepository : IUserRepository
+    public class UserRepository : AbstractRepository, IUserRepository
     {
+        private readonly DbSet<User> dbSet;
+
+        public UserRepository(StoreDbContext context)
+            : base(context)
+        {
+            ArgumentNullException.ThrowIfNull(context);
+            this.dbSet = context.Set<User>();
+        }
+
         public void Add(User entity)
         {
-            throw new NotImplementedException();
+            this.dbSet.Add(entity);
+            this.context.SaveChanges();
         }
 
         public void Delete(User entity)
         {
-            throw new NotImplementedException();
+            this.dbSet.Remove(entity);
+            this.context.SaveChanges();
         }
 
         public void DeleteById(int id)
         {
-            throw new NotImplementedException();
+            var entity = this.dbSet.Find(id);
+            if (entity != null)
+            {
+                this.dbSet.Remove(entity);
+                this.context.SaveChanges();
+            }
         }
 
         public IEnumerable<User> GetAll()
         {
-            throw new NotImplementedException();
+            return this.dbSet.ToList();
         }
 
         public IEnumerable<User> GetAll(int pageNumber, int rowCount)
         {
-            throw new NotImplementedException();
+            int offset = CalculateOffset(pageNumber, rowCount);
+            return this.dbSet.Skip(offset).Take(rowCount);
         }
 
         public User GetById(int id)
         {
-            throw new NotImplementedException();
+            return this.dbSet.Find(id);
+        }
+
+        public User? GetByLogin(string login)
+        {
+            return this.context.Users.Include(u => u.Role).FirstOrDefault(u => u.Login == login);
         }
 
         public void Update(User entity)
         {
-            throw new NotImplementedException();
+            this.dbSet.Update(entity);
         }
     }
 }

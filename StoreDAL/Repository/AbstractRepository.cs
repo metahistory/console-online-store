@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using StoreDAL.Data;
+﻿using StoreDAL.Data;
 
 namespace StoreDAL.Repository
 {
@@ -15,5 +10,7 @@ namespace StoreDAL.Repository
         {
             this.context = context;
         }
+
+        protected static int CalculateOffset(int page, int perPage) => page <= 1 ? 0 : (page * perPage) - perPage;
     }
 }
