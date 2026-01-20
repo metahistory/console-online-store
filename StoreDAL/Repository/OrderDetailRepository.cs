@@ -1,48 +1,61 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Microsoft.EntityFrameworkCore;
+using StoreDAL.Data;
 using StoreDAL.Entities;
 using StoreDAL.Interfaces;
 
-namespace StoreDAL.Repository
+namespace StoreDAL.Repository;
+
+public class OrderDetailRepository : AbstractRepository, IOrderDetailRepository
 {
-    public class OrderDetailRepository : IOrderDetailRepository
+    private readonly DbSet<OrderDetail> dbSet;
+
+    public OrderDetailRepository(StoreDbContext context)
+        : base(context)
     {
-        public void Add(OrderDetail entity)
-        {
-            throw new NotImplementedException();
-        }
+        ArgumentNullException.ThrowIfNull(context);
+        this.dbSet = context.Set<OrderDetail>();
+    }
 
-        public void Delete(OrderDetail entity)
-        {
-            throw new NotImplementedException();
-        }
+    public void Add(OrderDetail entity)
+    {
+        this.dbSet.Add(entity);
+        this.context.SaveChanges();
+    }
 
-        public void DeleteById(int id)
-        {
-            throw new NotImplementedException();
-        }
+    public void Delete(OrderDetail entity)
+    {
+        this.dbSet.Remove(entity);
+        this.context.SaveChanges();
+    }
 
-        public IEnumerable<OrderDetail> GetAll()
+    public void DeleteById(int id)
+    {
+        var entity = this.dbSet.Find(id);
+        if (entity != null)
         {
-            throw new NotImplementedException();
+            this.dbSet.Remove(entity);
+            this.context.SaveChanges();
         }
+    }
 
-        public IEnumerable<OrderDetail> GetAll(int pageNumber, int rowCount)
-        {
-            throw new NotImplementedException();
-        }
+    public IEnumerable<OrderDetail> GetAll()
+    {
+        return this.dbSet.ToList();
+    }
 
-        public OrderDetail GetById(int id)
-        {
-            throw new NotImplementedException();
-        }
+    public IEnumerable<OrderDetail> GetAll(int pageNumber, int rowCount)
+    {
+        int offset = CalculateOffset(pageNumber, rowCount);
+        return this.dbSet.Skip(offset).Take(rowCount);
+    }
 
-        public void Update(OrderDetail entity)
-        {
-            throw new NotImplementedException();
-        }
+    public OrderDetail GetById(int id)
+    {
+        return this.dbSet.Find(id);
+    }
+
+    public void Update(OrderDetail entity)
+    {
+        this.dbSet.Update(entity);
     }
 }
