@@ -1,4 +1,5 @@
 using StoreDAL.Entities;
+using StoreDAL.Models;
 using StoreDAL.Tests.Entities.Base;
 
 namespace StoreDAL.Tests.Entities;
@@ -30,7 +31,7 @@ public class UserTests : ModelTestBase<User>
     [TestCase("Login", typeof(string), "login")]
     [TestCase("Password", typeof(string), "Password")]
     [TestCase("RoleId", typeof(int), "user_role_id")]
-    [TestCase("Role", typeof(UserRole), null)]
+    [TestCase("Role", typeof(UserRoles), null)]
     public void HasProperty(string propertyName, Type propertyType, string? columnName)
     {
         _ = this.AssertThatClassHasProperty(propertyName, propertyType, columnName);

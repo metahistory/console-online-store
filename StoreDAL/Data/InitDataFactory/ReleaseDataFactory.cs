@@ -1,10 +1,9 @@
 ﻿namespace StoreDAL.Data.InitDataFactory;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+
 using StoreDAL.Entities;
+using StoreDAL.Enums;
+using System;
+using System.Linq;
 
 public class ReleaseDataFactory : AbstractDataFactory
 {
@@ -60,11 +59,12 @@ public class ReleaseDataFactory : AbstractDataFactory
 
     public override UserRole[] GetUserRoleData()
     {
-        return new[]
-        {
-            new UserRole(1, "Admin"),
-            new UserRole(2, "Registred"),
-            new UserRole(3, "Guest"),
-        };
+        return Enum
+            .GetValues<UserRoles>()
+            .Select(r => new UserRole
+            {
+                Id = (int)r,
+                RoleName = r.ToString(),
+            }).ToArray();
     }
 }

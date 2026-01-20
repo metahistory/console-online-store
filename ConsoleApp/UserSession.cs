@@ -1,10 +1,15 @@
-﻿namespace ConsoleApp;
+﻿using StoreBLL.Models;
+using StoreDAL.Enums;
+
+namespace ConsoleApp;
 
 public class UserSession
 {
-    public UserRole Role { get; private set; } = UserRole.Guest;
+    public UserModel? User { get; private set; }
 
-    public void Login(UserRole role) => this.Role = role;
+    public UserRoles Role => this.User == null ? UserRoles.Guest : (UserRoles)this.User.RoleId;
 
-    public void Logout() => this.Role = UserRole.Guest;
+    public void Login(UserModel user) => this.User = user;
+
+    public void Logout() => this.User = null;
 }

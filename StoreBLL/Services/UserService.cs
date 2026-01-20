@@ -72,6 +72,18 @@ public class UserService : ICrud
         return MapToModel(user);
     }
 
+    public AbstractModel? GetByLogin(string login)
+    {
+        var user = this.userRepository.GetByLogin(login);
+
+        if (user == null)
+        {
+            return null;
+        }
+
+        return MapToModel(user);
+    }
+
     /// <summary>
     /// Updates an existing user in the system.
     /// </summary>

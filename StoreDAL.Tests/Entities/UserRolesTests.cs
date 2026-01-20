@@ -1,10 +1,11 @@
 using StoreDAL.Entities;
+using StoreDAL.Models;
 using StoreDAL.Tests.Entities.Base;
 
 namespace StoreDAL.Tests.Entities;
 
 [TestFixture]
-public class UserRolesTests : ModelTestBase<UserRole>
+public class UserRolesTests : ModelTestBase<UserRoles>
 {
     [Test]
     public void IsPublicClass()

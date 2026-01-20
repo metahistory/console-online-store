@@ -56,6 +56,20 @@ public class ProductService : ICrud
         return this.productRepository.GetAll().Select(MapToModel);
     }
 
+    public ProductsVm GetAll(int page, int perPage)
+    {
+        var products = this.productRepository.GetAll(page, perPage).Select(MapToModel);
+        var count = this.productRepository.Count();
+
+        var totalPages = (count / perPage) + 1;
+
+        return new ProductsVm
+        {
+            Products = products,
+            TotalPages = totalPages,
+        };
+    }
+
     /// <summary>
     /// Retrieves a product by its unique identifier.
     /// </summary>
@@ -99,6 +113,7 @@ public class ProductService : ICrud
             product.Id,
             product.Title.Title,
             product.TitleId,
+            product.Manufacturer.Name,
             product.ManufacturerId,
             product.Description,
             product.UnitPrice);

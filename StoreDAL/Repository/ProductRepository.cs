@@ -68,4 +68,9 @@ public class ProductRepository : AbstractRepository, IProductRepository
     {
         this.dbSet.Update(entity);
     }
+
+    public int Count()
+    {
+        return this.dbSet.Count();
+    }
 }

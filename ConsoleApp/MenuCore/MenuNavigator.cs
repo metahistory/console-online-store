@@ -2,28 +2,31 @@
 
 public class MenuNavigator
 {
-    private readonly Stack<IMenuScreen> _stack = new ();
+    private readonly Stack<IMenuScreen> stack = new ();
 
     public MenuNavigator(IMenuScreen root)
     {
-        _stack.Push(root);
+        this.stack.Push(root);
     }
 
     public void Run()
     {
-        while (_stack.Any())
+        while (this.stack.Count != 0)
         {
-            var result = _stack.Peek().Show();
+            var result = this.stack.Peek().Show();
 
             switch (result.Action)
             {
                 case MenuActionType.Stay:
+                    Console.Clear();
                     break;
                 case MenuActionType.Back:
-                    _stack.Pop();
+                    Console.Clear();
+                    this.stack.Pop();
                     break;
                 case MenuActionType.Navigate:
-                    _stack.Push(result.Target!);
+                    Console.Clear();
+                    this.stack.Push(result.Target!);
                     break;
                 case MenuActionType.Exit:
                     return;

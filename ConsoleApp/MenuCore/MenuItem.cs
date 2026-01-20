@@ -1,6 +1,8 @@
-﻿namespace ConsoleApp.MenuCore;
+﻿using StoreDAL.Enums;
 
-public record MenuItem(string Text, Func<MenuResult> Action, ConsoleKey? CustomKey = null, params UserRole[] AllowedRoles)
+namespace ConsoleApp.MenuCore;
+
+public record MenuItem(string Text, Func<MenuResult> Action, ConsoleKey? CustomKey = null, params UserRoles[] AllowedRoles)
 {
-    public bool IsAllowed(UserRole role) => this.AllowedRoles.Length == 0 || this.AllowedRoles.Contains(role);
+    public bool IsAllowed(UserRoles role) => this.AllowedRoles.Length == 0 || this.AllowedRoles.Contains(role);
 }

@@ -4,4 +4,5 @@ using StoreDAL.Entities;
 
 public interface IProductRepository : IRepository<Product>
 {
+    int Count();
 }

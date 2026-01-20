@@ -1,4 +1,6 @@
-﻿using StoreDAL.Entities;
+﻿using System.Data;
+using StoreDAL.Entities;
+using StoreDAL.Enums;
 
 namespace StoreDAL.Data.InitDataFactory;
 
@@ -106,18 +108,19 @@ public class TestDataFactory : AbstractDataFactory
     {
         return
         [
-            new User(1, "System", "User", "admin", "ytrewq", 1),
-            new User(2, "Joe", "Doe", "joedoe", "20041111", 2),
+            new User(1, "System", "User", "admin", "ytrewq", (int)UserRoles.Admin),
+            new User(2, "Joe", "Doe", "joedoe", "20041111", (int)UserRoles.Registered),
         ];
     }
 
     public override UserRole[] GetUserRoleData()
     {
-        return
-        [
-            new UserRole(1, "Admin"),
-            new UserRole(2, "Registered"),
-            new UserRole(3, "Guest"),
-        ];
+        return Enum
+            .GetValues<UserRoles>()
+            .Select(r => new UserRole
+            {
+                Id = (int)r,
+                RoleName = r.ToString(),
+            }).ToArray();
     }
 }
