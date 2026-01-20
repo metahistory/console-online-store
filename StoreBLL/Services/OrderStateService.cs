@@ -2,22 +2,18 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using StoreBLL.Interfaces;
 using StoreBLL.Models;
-using StoreDAL.Data;
 using StoreDAL.Entities;
 using StoreDAL.Interfaces;
-using StoreDAL.Repository;
 
 public class OrderStateService : ICrud
 {
     private readonly IOrderStateRepository repository;
 
-    public OrderStateService(StoreDbContext context)
+    public OrderStateService(IOrderStateRepository repository)
     {
-        this.repository = new OrderStateRepository(context);
+        this.repository = repository;
     }
 
     public void Add(AbstractModel model)

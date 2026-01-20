@@ -3,6 +3,7 @@ using ConsoleApp.MenuCore;
 using StoreBLL.Helpers.Security;
 using StoreBLL.Models;
 using StoreBLL.Services;
+using StoreDAL.Enums;
 
 namespace ConsoleApp.Controllers;
 
@@ -23,7 +24,7 @@ public class MainMenuController
     {
         var userModel = InputHelper.ReadRegisterUserModel();
 
-        userModel.RoleId = 1;
+        userModel.RoleId = (int)UserRoles.Registered;
 
         var user = this.userService.GetByLogin(userModel.Login);
 

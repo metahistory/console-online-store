@@ -29,8 +29,9 @@ public static class Program
 
         var productsMenuController = new ProductsMenuController(productsService);
         var mainMenuController = new MainMenuController(session, userService, passwordHasher);
+        var productsListMenuController = new ProductsListMenuController(productsService, session, dbContext);
 
-        var productsListMenu = new ProductsListMenu(session, new ProductsListMenuController(productsService));
+        var productsListMenu = new ProductsListMenu(session, productsListMenuController);
         var productsMenu = new ProductsMenu(session, productsMenuController, productsListMenu);
         var mainMenu = new MainMenu(session, mainMenuController, productsMenu);
 

@@ -63,17 +63,13 @@ public class TestDataFactory : AbstractDataFactory
 
     public override OrderState[] GetOrderStateData()
     {
-        return
-        [
-            new OrderState(1, "New Order"),
-            new OrderState(2, "Cancelled by user"),
-            new OrderState(3, "Cancelled by administrator"),
-            new OrderState(4, "Confirmed"),
-            new OrderState(5, "Moved to delivery company"),
-            new OrderState(6, "In delivery"),
-            new OrderState(7, "Delivered to client"),
-            new OrderState(8, "Delivery confirmed by client"),
-        ];
+        return Enum
+            .GetValues<OrderStates>()
+            .Select(s => new OrderState
+            {
+                Id = (int)s,
+                StateName = s.ToString(),
+            }).ToArray();
     }
 
     public override Product[] GetProductData()
