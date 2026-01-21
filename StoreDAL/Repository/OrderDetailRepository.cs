@@ -40,7 +40,14 @@ public class OrderDetailRepository : AbstractRepository, IOrderDetailRepository
 
     public IEnumerable<OrderDetail> GetAll()
     {
-        return this.dbSet.ToList();
+        return this.dbSet
+            .Include(od => od.Order)
+                .ThenInclude(o => o.State)
+            .Include(od => od.Product)
+                .ThenInclude(p => p.Title)
+            .Include(od => od.Product)
+                .ThenInclude(p => p.Manufacturer)
+            .ToList();
     }
 
     public IEnumerable<OrderDetail> GetAll(int pageNumber, int rowCount)
@@ -51,7 +58,14 @@ public class OrderDetailRepository : AbstractRepository, IOrderDetailRepository
 
     public OrderDetail GetById(int id)
     {
-        return this.dbSet.Find(id);
+        return this.dbSet
+            .Include(od => od.Order)
+                .ThenInclude(o => o.State)
+            .Include(od => od.Product)
+                .ThenInclude(p => p.Title)
+            .Include(od => od.Product)
+                .ThenInclude(p => p.Manufacturer)
+            .FirstOrDefault(od => od.Id == id);
     }
 
     public void Update(OrderDetail entity)

@@ -6,7 +6,7 @@ namespace ConsoleApp.MenuStates;
 
 public class MainMenu : AbstractMenu
 {
-    public MainMenu(UserSession session, MainMenuController mainMenuController, ProductsMenu productsMenu)
+    public MainMenu(UserSession session, MainMenuController mainMenuController, ProductsMenu productsMenu, OrdersMenu ordersMenu)
         : base(session)
     {
         this.Items.Add(new MenuItem(
@@ -26,6 +26,13 @@ public class MainMenu : AbstractMenu
             () => MenuResult.Navigate(productsMenu),
             null,
             UserRoles.Guest,
+            UserRoles.Registered,
+            UserRoles.Admin));
+
+        this.Items.Add(new MenuItem(
+            "Orders",
+            () => MenuResult.Navigate(ordersMenu),
+            null,
             UserRoles.Registered,
             UserRoles.Admin));
 
