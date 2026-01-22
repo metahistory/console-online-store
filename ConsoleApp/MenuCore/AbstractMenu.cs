@@ -3,7 +3,8 @@
 public abstract class AbstractMenu : IMenuScreen
 {
     protected readonly UserSession Session;
-    protected readonly List<MenuItem> Items = new ();
+
+    protected List<MenuItem> Items { get; set; } = new List<MenuItem>();
 
     protected AbstractMenu(UserSession session)
     {
@@ -12,11 +13,18 @@ public abstract class AbstractMenu : IMenuScreen
 
     public abstract string Title { get; }
 
-    public virtual MenuResult Show()
+
+    public virtual MenuResult Draw()
     {
+        Console.Clear();
+        this.Items.Clear();
+
+        this.Load();
+
+        Console.WriteLine(this.Title);
+
         var availableItems = this.Items.Where(i => i.IsAllowed(this.Session.Role)).ToList();
 
-        this.RenderHeader();
         this.RenderItems(availableItems);
 
         var key = this.ReadInput();
@@ -24,10 +32,7 @@ public abstract class AbstractMenu : IMenuScreen
         return this.ResolveInput(availableItems, key);
     }
 
-    protected virtual void RenderHeader()
-    {
-        Console.WriteLine(this.Title);
-    }
+    protected abstract void Load();
 
     protected virtual void RenderItems(IReadOnlyList<MenuItem> items)
     {

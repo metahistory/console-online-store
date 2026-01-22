@@ -30,13 +30,19 @@ public static class Program
         var productsService = new ProductService(productRepository);
         var customerOrderService = new CustomerOrderService(orderRepository, orderDetailRepository, productRepository);
 
-        var productsMenuController = new ProductsMenuController(productsService);
-        var productsListMenuController = new ProductsListMenuController(productsService, session, customerOrderService);
-        var ordersMenuController = new OrdersMenuController(session, customerOrderService);
+        var productDetailsMenuController = new ProductDetailsMenuController(session, customerOrderService, productsService);
+        var productDetailsMenu = new ProductDetailsMenu(session, productDetailsMenuController);
+
+        var orderDetailsController = new OrderDetailsMenuController(customerOrderService);
+
+        var orderDetailsMenu = new OrderDetailsMenu(session, orderDetailsController);
+
+        var productsListMenuController = new ProductsListMenuController(productsService, productDetailsMenu);
+        var ordersMenuController = new OrdersMenuController(session, customerOrderService, orderDetailsMenu);
         var mainMenuController = new MainMenuController(session, userService, passwordHasher);
 
         var productsListMenu = new ProductsListMenu(session, productsListMenuController);
-        var productsMenu = new ProductsMenu(session, productsMenuController, productsListMenu);
+        var productsMenu = new ProductsMenu(session, productsListMenu);
         var ordersMenu = new OrdersMenu(session, ordersMenuController);
         var mainMenu = new MainMenu(session, mainMenuController, productsMenu, ordersMenu);
 

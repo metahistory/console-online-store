@@ -8,18 +8,22 @@ public class OrderDetailsMenuController
 {
     private readonly CustomerOrderService orderService;
 
-    public OrderDetailsMenuController(ProductOrderVm productOrder, CustomerOrderService orderService)
+    public OrderDetailsMenuController(CustomerOrderService orderService)
     {
-        this.Order = productOrder;
         this.orderService = orderService;
     }
 
-    public ProductOrderVm Order { get; set; }
+    public OrderVm? Order { get; set; }
 
     public bool IsConfirmDeliveryOptionAvailable
     {
         get
         {
+            if (this.Order == null)
+            {
+                return false;
+            }
+
             return this.Order.OrderState.Id == (int)OrderStates.DeliveredToClient;
         }
     }
@@ -28,6 +32,11 @@ public class OrderDetailsMenuController
     {
         get
         {
+            if (this.Order == null)
+            {
+                return false;
+            }
+
             OrderStates[] states =
             [
                 OrderStates.NewOrder,
@@ -36,5 +45,10 @@ public class OrderDetailsMenuController
 
             return states.Any(s => (int)s == this.Order.OrderState.Id);
         }
+    }
+
+    public OrderVm GetOrder(int orderId)
+    {
+        return this.orderService.GetOrder(orderId);
     }
 }

@@ -10,29 +10,27 @@ public class ProductsListMenu : AbstractMenu, IMenuScreen
     public ProductsListMenu(UserSession session, ProductsListMenuController controller)
         : base(session)
     {
+        this.controller = controller;
+    }
+
+    public override string Title => $"Products (page: {this.controller.Page})";
+
+    protected override void Load()
+    {
         this.Items.Add(new MenuItem(
             "Prev Page",
-            controller.PrevPage,
+            this.controller.PrevPage,
             ConsoleKey.LeftArrow));
 
         this.Items.Add(new MenuItem(
             "Next Page",
-            controller.NextPage,
+            this.controller.NextPage,
             ConsoleKey.RightArrow));
 
         this.Items.Add(new MenuItem(
             "Go Back",
             MenuResult.Back,
             ConsoleKey.Escape));
-
-        this.controller = controller;
-    }
-
-    public override string Title => "Products List";
-
-    protected override void RenderHeader()
-    {
-        Console.WriteLine($"{this.Title} (page: {this.controller.Page})");
     }
 
     protected override void RenderItems(IReadOnlyList<MenuItem> items)

@@ -13,8 +13,7 @@ public class ProductsListMenuController
     private readonly int perPage = 4;
 
     private readonly ProductService productService;
-    private readonly UserSession session;
-    private readonly CustomerOrderService customerOrderService;
+    private readonly ProductDetailsMenu productDetailsMenu;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="ProductsListMenuController"/> class.
@@ -22,11 +21,10 @@ public class ProductsListMenuController
     /// <param name="productService">The product service for retrieving products.</param>
     /// <param name="session">The user session.</param>
     /// <param name="dbContext">The database context for creating product details menu.</param>
-    public ProductsListMenuController(ProductService productService, UserSession session, CustomerOrderService customerOrderService)
+    public ProductsListMenuController(ProductService productService, ProductDetailsMenu productDetailsMenu)
     {
         this.productService = productService;
-        this.session = session;
-        this.customerOrderService = customerOrderService;
+        this.productDetailsMenu = productDetailsMenu;
     }
 
     /// <summary>
@@ -51,7 +49,10 @@ public class ProductsListMenuController
 
         foreach (ProductModel item in result.Products)
         {
-            yield return new MenuItem($"{item.Title} {item.UnitPrice:C}", () => this.NavigateToProductDetails(item), null);
+            yield return new MenuItem(
+                $"{item.Title} {item.UnitPrice:C}",
+                () => MenuResult.Navigate(this.productDetailsMenu, item.Id),
+                null);
         }
     }
 
@@ -81,17 +82,5 @@ public class ProductsListMenuController
         }
 
         return MenuResult.Stay();
-    }
-
-    /// <summary>
-    /// Navigates to the product details menu for the specified product.
-    /// </summary>
-    /// <param name="product">The product model to display details for.</param>
-    /// <returns>A menu result indicating navigation to the product details menu.</returns>
-    private MenuResult NavigateToProductDetails(ProductModel product)
-    {
-        var productDetailsController = new ProductDetailsMenuController(product, this.session, this.customerOrderService);
-        var productDetailsMenu = new ProductDetailsMenu(this.session, productDetailsController);
-        return MenuResult.Navigate(productDetailsMenu);
     }
 }

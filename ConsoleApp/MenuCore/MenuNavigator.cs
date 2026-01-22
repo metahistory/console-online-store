@@ -13,19 +13,20 @@ public class MenuNavigator
     {
         while (this.stack.Count != 0)
         {
-            var result = this.stack.Peek().Show();
+            var result = this.stack.Peek().Draw();
 
             switch (result.Action)
             {
                 case MenuActionType.Stay:
-                    Console.Clear();
                     break;
                 case MenuActionType.Back:
-                    Console.Clear();
                     this.stack.Pop();
                     break;
                 case MenuActionType.Navigate:
-                    Console.Clear();
+                    if (result.Target is IInitializableMenu menu)
+                    {
+                        menu.Initialize(result.Parameter);
+                    }
                     this.stack.Push(result.Target!);
                     break;
                 case MenuActionType.Exit:

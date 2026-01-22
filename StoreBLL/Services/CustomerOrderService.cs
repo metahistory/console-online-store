@@ -47,12 +47,12 @@ public class CustomerOrderService : ICrud
         this.orderDetailRepository.Add(orderDetail);
     }
 
-    public IEnumerable<ProductOrderVm> GetOrders(int userId)
+    public IEnumerable<OrderVm> GetOrders(int userId)
     {
         return this.orderDetailRepository
             .GetAll()
             .Where(u => u.Order.UserId == userId)
-            .Select(orderDetail => new ProductOrderVm
+            .Select(orderDetail => new OrderVm
             {
                 Product = new ProductModel(
                     orderDetail.Product.Id,
@@ -74,11 +74,12 @@ public class CustomerOrderService : ICrud
             });
     }
 
-    public ProductOrderVm GetOrder(int orderId)
+    public OrderVm GetOrder(int orderId)
     {
-        var orderDetail = this.orderDetailRepository.GetById(orderId);
+        var order = this.orderRepository.GetById(orderId);
+        var orderDetail = this.orderDetailRepository.GetAll().FirstOrDefault(od => od.OrderId == orderId);
 
-        return new ProductOrderVm
+        return new OrderVm
         {
             Product = new ProductModel(
                     orderDetail.Product.Id,
@@ -96,6 +97,7 @@ public class CustomerOrderService : ICrud
                 ProductId = orderDetail.ProductId,
                 OrderId = orderDetail.OrderId,
             },
+            OrderState = new OrderStateModel(orderDetail.Order.OrderStateId, orderDetail.Order.State.StateName),
         };
     }
 

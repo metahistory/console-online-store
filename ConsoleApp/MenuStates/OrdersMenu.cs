@@ -10,15 +10,21 @@ public class OrdersMenu : AbstractMenu
     public OrdersMenu(UserSession session, OrdersMenuController controller)
         : base(session)
     {
-        this.Items.Add(new MenuItem(
-            "Go Back",
-            MenuResult.Back,
-            ConsoleKey.Escape));
-
         this.controller = controller;
     }
 
     public override string Title => "Orders Menu";
+
+    protected override void Load()
+    {
+        this.Items =
+        [
+            new MenuItem(
+            "Go Back",
+            MenuResult.Back,
+            ConsoleKey.Escape)
+        ];
+    }
 
     protected override void RenderItems(IReadOnlyList<MenuItem> items)
     {

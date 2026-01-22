@@ -1,4 +1,5 @@
 ﻿using System.Data;
+using Humanizer;
 using StoreDAL.Entities;
 using StoreDAL.Enums;
 
@@ -68,7 +69,7 @@ public class TestDataFactory : AbstractDataFactory
             .Select(s => new OrderState
             {
                 Id = (int)s,
-                StateName = s.ToString(),
+                StateName = s.ToString().Humanize(),
             }).ToArray();
     }
 

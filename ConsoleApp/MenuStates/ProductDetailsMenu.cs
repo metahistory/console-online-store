@@ -7,9 +7,10 @@ namespace ConsoleApp.MenuStates;
 /// <summary>
 /// Menu for displaying product details.
 /// </summary>
-public class ProductDetailsMenu : AbstractMenu
+public class ProductDetailsMenu : AbstractMenu, IInitializableMenu
 {
     private readonly ProductDetailsMenuController controller;
+    private int productId;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="ProductDetailsMenu"/> class.
@@ -20,10 +21,27 @@ public class ProductDetailsMenu : AbstractMenu
         : base(session)
     {
         this.controller = controller;
+    }
+
+    /// <summary>
+    /// Gets the title of the product details menu.
+    /// </summary>
+    public override string Title => $"Product Details";
+
+    public void Initialize(object? parameter)
+    {
+        this.productId = (int)parameter;
+    }
+
+    protected override void Load()
+    {
+        var product = this.controller.GetProduct(this.productId);
+
+        Console.WriteLine($"{product.Title} {product.UnitPrice:C}");
 
         this.Items.Add(new MenuItem(
             "Make Order",
-            this.controller.Order,
+            () => this.controller.Order(this.productId),
             null,
             UserRoles.Registered,
             UserRoles.Admin));
@@ -32,28 +50,5 @@ public class ProductDetailsMenu : AbstractMenu
             "Go Back",
             MenuResult.Back,
             ConsoleKey.Escape));
-    }
-
-    /// <summary>
-    /// Gets the title of the product details menu.
-    /// </summary>
-    public override string Title => $"Product Details - {this.controller.Product.Title}";
-
-    /// <summary>
-    /// Renders the product details header.
-    /// </summary>
-    protected override void RenderHeader()
-    {
-        var product = this.controller.Product;
-
-        Console.Clear();
-        Console.WriteLine(this.Title);
-        Console.WriteLine(new string('=', 50));
-        Console.WriteLine($"Title: {product.Title}");
-        Console.WriteLine($"Manufacturer: {product.Manufacturer}");
-        Console.WriteLine($"Price: {product.UnitPrice:C}");
-        Console.WriteLine($"Description: {product.Description}");
-        Console.WriteLine(new string('=', 50));
-        Console.WriteLine();
     }
 }

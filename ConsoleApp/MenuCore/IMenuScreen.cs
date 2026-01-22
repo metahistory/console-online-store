@@ -4,5 +4,5 @@ public interface IMenuScreen
 {
     string Title { get; }
 
-    MenuResult Show();
+    MenuResult Draw();
 }

@@ -11,28 +11,28 @@ namespace ConsoleApp.Controllers;
 /// </summary>
 public class ProductDetailsMenuController
 {
-    private readonly ProductModel product;
     private readonly UserSession session;
     private readonly CustomerOrderService customerOrderService;
+    private readonly ProductService productService;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="ProductDetailsMenuController"/> class.
     /// </summary>
     /// <param name="product">The product model being viewed.</param>
     /// <param name="dbContext">The database context for order operations.</param>
-    public ProductDetailsMenuController(ProductModel product, UserSession session, CustomerOrderService customerOrderService)
+    public ProductDetailsMenuController(UserSession session, CustomerOrderService customerOrderService, ProductService productService)
     {
         this.session = session;
         this.customerOrderService = customerOrderService;
-        this.product = product;
+        this.productService = productService;
     }
 
-    /// <summary>
-    /// Gets the product being viewed.
-    /// </summary>
-    public ProductModel Product => this.product;
+    public ProductModel? GetProduct(int productId)
+    {
+        return (ProductModel?)this.productService.GetById(productId);
+    }
 
-    public MenuResult Order()
+    public MenuResult Order(int productId)
     {
         string? quantityInput = InputHelper.ConsoleInput("Enter quantity (or press Enter to cancel):");
 
@@ -62,7 +62,7 @@ public class ProductDetailsMenuController
             var createOrder = new CreateOrderVm
             {
                 UserId = this.session.User.Id,
-                ProductId = product.Id,
+                ProductId = productId,
                 Quantity = quantity,
             };
 
@@ -70,10 +70,6 @@ public class ProductDetailsMenuController
 
             Console.Clear();
             Console.WriteLine($"Order created successfully!");
-            Console.WriteLine($"Product: {this.product.Title}");
-            Console.WriteLine($"Quantity: {quantity}");
-            Console.WriteLine($"Total Price: {this.product.UnitPrice * quantity:C}");
-            Console.WriteLine();
             Console.WriteLine("Press any key to continue...");
             Console.ReadKey();
 
